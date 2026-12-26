@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b1b">
+<title>Resolute AI</title>
+<style>
+:root{--bg:#050b1b;--panel:#0b1730;--panel2:#102347;--blue:#08a9ff;--cyan:#26d8ff;--text:#f4f8ff;--muted:#a9bad5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#123d75 0,#07142c 38%,var(--bg) 75%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:18px 16px 110px}.top{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:11px}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#eaf7ff,#5bceff 45%,#0755c9);color:#06152c;display:grid;place-items:center;font-weight:1000;font-size:29px;box-shadow:0 0 25px #079dff66}.brand h1{font-size:20px;letter-spacing:1.5px;margin:0}.brand small{color:var(--muted);letter-spacing:1px}.menu{border:1px solid #28517d;background:#0b1b35;color:#d9edff;border-radius:12px;padding:10px 13px;font-size:19px}
+.hero{text-align:center;padding:34px 8px 25px}.orb{width:105px;height:105px;margin:auto auto 13px;border-radius:50%;display:grid;place-items:center;font-size:55px;font-weight:900;color:#dff8ff;background:radial-gradient(circle at 35% 25%,#4ee5ff,#0875dc 45%,#061a3c 72%);border:2px solid #39caff;box-shadow:0 0 35px #078fff88}.hero h2{font-size:27px;margin:8px 0}.hero h2 span{color:var(--cyan)}.tag{color:#c2d5f0;margin:0;font-size:14px;letter-spacing:.5px}
+.welcome{background:linear-gradient(120deg,#11264a,#0a1730);border:1px solid #28558c;border-radius:20px;padding:18px;margin:10px 0 22px;box-shadow:0 10px 35px #0005}.welcome strong{font-size:18px}.welcome p{margin:7px 0 0;color:#c5d6ee;line-height:1.5}
+.section{font-size:13px;color:#b7c9e3;text-transform:uppercase;letter-spacing:1.5px;margin:22px 2px 12px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:112px;text-align:left;border:1px solid #087fd0;background:linear-gradient(145deg,#10264a,#09172f);border-radius:17px;padding:16px;color:white;cursor:pointer;box-shadow:inset 0 0 20px #0b68b322}.tile:active{transform:scale(.98)}.tile .ico{font-size:25px;color:#36cfff}.tile b{display:block;margin:8px 0 3px;font-size:15px}.tile small{color:#a9bdd9;font-size:12px}
+.chat{display:none;margin-top:18px}.chat.show{display:block}.messages{display:flex;flex-direction:column;gap:12px;max-height:38vh;overflow:auto;padding:5px 0 14px}.bubble{padding:13px 15px;border-radius:16px;max-width:88%;line-height:1.5;white-space:pre-wrap}.bot{align-self:flex-start;background:#10264a;border:1px solid #24548a}.user{align-self:flex-end;background:#075ca7;border:1px solid #168de0}
+.composer{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);width:min(728px,calc(100% - 28px));display:flex;gap:8px;padding:10px;background:#0b1b35;border:1px solid #24609b;border-radius:19px;box-shadow:0 8px 35px #0009}.composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:15px;padding:8px}.composer input::placeholder{color:#8299ba}.send{border:0;border-radius:14px;background:linear-gradient(135deg,#14baff,#0870e8);color:white;font-size:20px;width:48px;height:46px;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;background:#071329ee;border-top:1px solid #17395e;display:flex;justify-content:center;gap:0;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}nav button{background:none;border:0;color:#9bb1d0;flex:1;max-width:150px;font-size:11px;padding:5px;cursor:pointer}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:#27caff}
+.note{color:#849bbd;text-align:center;font-size:11px;margin:14px 0 0}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-top:42px}.hero h2{font-size:32px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><div class="mark">R</div><div><h1>RESOLUTE AI</h1><small>INTELLIGENCE · ANSWERS · POSSIBILITIES</small></div></div>
+    <button class="menu" aria-label="Menu" onclick="showInfo()">☰</button>
+  </header>
+  <section class="hero">
+    <div class="orb">R</div>
+    <h2>Hello, I'm <span>Resolute AI</span> 👋</h2>
+    <p class="tag">What would you like to explore today?</p>
+  </section>
+  <section class="welcome"><strong>Your ideas start here.</strong><p>Ask a question, learn something new, write with confidence or work through a problem.</p></section>
+  <div class="section">What can I help you with?</div>
+  <section class="tiles">
+    <button class="tile" onclick="suggest('I have a question. Help me understand it.')"><span class="ico">✦</span><b>Ask Anything</b><small>Questions and answers</small></button>
+    <button class="tile" onclick="suggest('Help me come up with some creative ideas.')"><span class="ico">💡</span><b>Get Ideas</b><small>Explore your creativity</small></button>
+    <button class="tile" onclick="suggest('Teach me something useful in a simple way.')"><span class="ico">🎓</span><b>Learn</b><small>Grow your knowledge</small></button>
+    <button class="tile" onclick="suggest('Help me write something.')"><span class="ico">✍️</span><b>Write</b><small>Messages, letters and stories</small></button>
+    <button class="tile" onclick="suggest('Help me calculate something.')"><span class="ico">▦</span><b>Calculate</b><small>Numbers and everyday maths</small></button>
+    <button class="tile" onclick="suggest('Help me solve a problem step by step.')"><span class="ico">⚙</span><b>Solve Problems</b><small>Practical guidance</small></button>
+  </section>
+  <section class="chat" id="chat"><div class="section">Conversation</div><div class="messages" id="messages"><div class="bubble bot">Welcome to the Resolute AI demo. Send a message to try the interface.</div></div></section>
+  <p class="note">Early preview · AI connection will be added in a later step.</p>
+</main>
+<form class="composer" onsubmit="sendMessage(event)">
+  <input id="prompt" autocomplete="off" placeholder="Type your message here…" aria-label="Your message">
+  <button class="send" type="submit" aria-label="Send message">➤</button>
+</form>
+<nav>
+  <button class="active" onclick="navSelect(this,'Home')"><span>⌂</span>Home</button>
+  <button onclick="navSelect(this,'History')"><span>◷</span>History</button>
+  <button onclick="navSelect(this,'Favourites')"><span>☆</span>Favourites</button>
+  <button onclick="navSelect(this,'Settings')"><span>⚙</span>Settings</button>
+</nav>
+<script>
+function suggest(text){document.getElementById('prompt').value=text;document.getElementById('prompt').focus();document.getElementById('chat').classList.add('show')}
+function sendMessage(e){e.preventDefault();const input=document.getElementById('prompt'),value=input.value.trim();if(!value)return;const chat=document.getElementById('chat'),box=document.getElementById('messages');chat.classList.add('show');const u=document.createElement('div');u.className='bubble user';u.textContent=value;box.appendChild(u);const b=document.createElement('div');b.className='bubble bot';b.textContent='Thanks for trying Resolute AI! This is our first interface preview. The live AI answer service has not been connected yet. Our next development step is to connect a secure AI service.';box.appendChild(b);input.value='';box.scrollTop=box.scrollHeight}
+function navSelect(el,name){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');if(name!=='Home'){document.getElementById('chat').classList.add('show');const box=document.getElementById('messages');const b=document.createElement('div');b.className='bubble bot';b.textContent=name+' will be added in a future version of Resolute AI.';box.appendChild(b)}}
+function showInfo(){alert('Resolute AI\\nIntelligence. Answers. Possibilities.\\n\\nFirst app preview. More features are coming.')}
+</script>
+</body>
+</html>

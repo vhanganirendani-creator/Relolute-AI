@@ -1,2 +1,2 @@
 # Resolute-AI
-All your answers will be resoluted
+All your questions will be resoluted.

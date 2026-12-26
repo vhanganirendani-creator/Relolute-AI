@@ -1,2 +1,2 @@
-# Relolute-AI
+# Resolute-AI
 All your answers will be resoluted
